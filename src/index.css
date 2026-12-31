@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Anek Latin'; src: url('./assets/fonts/anek-latin-var.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Public Sans'; src: url('./assets/fonts/public-sans-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Anek Devanagari'; src: url('./assets/fonts/anek-devanagari-wordmark.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* The receipt preview uses the very same TTF files that jsPDF embeds. */
+@font-face { font-family: 'r-sans'; src: url('./assets/fonts/receipt-sans.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'r-sansb'; src: url('./assets/fonts/receipt-sansb.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'r-serif'; src: url('./assets/fonts/receipt-serif.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'r-serifb'; src: url('./assets/fonts/receipt-serifb.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'r-serifi'; src: url('./assets/fonts/receipt-serifi.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'r-disp'; src: url('./assets/fonts/receipt-disp.ttf') format('truetype'); font-display: block; }
+
+@theme {
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anek Latin', 'Public Sans', ui-sans-serif, sans-serif;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-500: #64748b;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-teal-50: #e6f7f5;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-blue-600: #2563eb;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-600: #3b5bdb;
+  --color-green-100: #dcfce7;
+  --color-green-700: #15803d;
+  --color-amber-50: #fffbeb;
+  --color-amber-200: #fde68a;
+  --color-amber-700: #b45309;
+  --color-corporate: #163a59;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-slate-50); color: var(--color-slate-900); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  button:not(:disabled), [role='button'], select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-blue-600); outline-offset: 2px; }
+  dialog { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; max-width: none; max-height: none; }
+  dialog::backdrop { background: rgb(15 23 42 / 0.6); }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@utility paper { background: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.12), 0 14px 34px -10px rgb(15 23 42 / 0.28); }
+
+@keyframes seg-in { from { transform: translateY(-0.35em); opacity: 0; } to { transform: none; opacity: 1; } }
+.seg-in { animation: seg-in 0.22s ease-out; display: inline-block; }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.toast-in { animation: toast-in 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+#print-root { display: none; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { background: #fff !important; margin: 0; padding: 0; }
+  body > #root { display: none !important; }
+  #print-root { display: block; }
+  #print-root svg { display: block; width: 210mm; height: 296.5mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
